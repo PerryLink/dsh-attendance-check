@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="Imagem do dsh-attendance-check: quatro marcações reais desenhadas como uma régua de 0–12 h trabalhadas com as linhas de regra de 8 h padrão e 11 h de teto diário, terminando no veredito de hora extra, acima do limite, marcação ausente e intervalo curto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="Imagem do dsh-attendance-check: quatro marcações reais desenhadas como uma régua de 0–12 h trabalhadas com as linhas de regra de 8 h padrão e 11 h de teto diário, terminando no veredito de hora extra, acima do limite, marcação ausente e intervalo curto">
 </picture>
 
 # dsh-attendance-check
@@ -42,8 +42,8 @@ Importa um registro local de ponto (funcionário, data, entrada, saída, minutos
 - **Não serve para:** escalonamento de turnos, aprovação de horas extras ou substituição de um sistema de ponto; calendário de feriados oficiais (apenas sábado e domingo são reconhecidos); múltiplos pares de marcações por dia; conversão de licenças, compensações, viagens ou trabalho externo; cálculo de salários, pagamento de horas extras, impostos ou previdência; PDF, digitalizações ou Excel como entrada direta (exporte para CSV primeiro); sincronizar um relógio de ponto ou enviar dados de funcionários.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura: o CSV de ponto e a política alimentam seis portões de prioridade (fim de semana → marcação ausente → teto diário → intervalo curto → feriado → hora extra → normal); os avisos entram numa lista ordenada 30/25/20/10, as horas extras mensais são comparadas ao teto de 2160 minutos e a auditoria sai como attendance_summary e attendance_export">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura: o CSV de ponto e a política alimentam seis portões de prioridade (fim de semana → marcação ausente → teto diário → intervalo curto → feriado → hora extra → normal); os avisos entram numa lista ordenada 30/25/20/10, as horas extras mensais são comparadas ao teto de 2160 minutos e a auditoria sai como attendance_summary e attendance_export">
 </picture>
 
 ## Instalação em três passos
@@ -101,9 +101,9 @@ Reproduza o exemplo incluído e compare com o arquivo-ouro:
 node samples/quickstart/run.mjs --check
 ```
 
-![Saída real de terminal do quickstart do dsh-attendance-check](docs/assets/quickstart.png)
+![Saída real de terminal do quickstart do dsh-attendance-check](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/quickstart.png)
 
-![Saída real de terminal do quickstart do dsh-attendance-check](docs/assets/dsh-attendance-check-demo.gif)
+![Saída real de terminal do quickstart do dsh-attendance-check](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
 *A versão animada da mesma execução.*
 

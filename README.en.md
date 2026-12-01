@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="dsh-attendance-check hero: four real punch rows drawn as a 0–12h worked-hours ruler with the 8h standard and 11h daily-cap rule lines, ending in the overtime, over-limit, missing-punch and short-break verdicts">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="dsh-attendance-check hero: four real punch rows drawn as a 0–12h worked-hours ruler with the 8h standard and 11h daily-cap rule lines, ending in the overtime, over-limit, missing-punch and short-break verdicts">
 </picture>
 
 # dsh-attendance-check
@@ -42,8 +42,8 @@ Import a local punch ledger (employee, date, clock-in, clock-out, break minutes)
 - **Does not fit:** shift scheduling, overtime approval or replacing a time-and-attendance system; a statutory holiday calendar (only Saturday/Sunday is recognised); multiple punch pairs per day; leave, comp time, business-trip or field-work conversion; wage, overtime-pay, tax or social-insurance calculation; PDF, scans or Excel as direct input (export CSV first); syncing a punch device or uploading employee data.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="Structure diagram: the punch CSV and policy feed six priority gates (weekend skip → missing punch → daily cap → short break → holiday → overtime → normal); issues join a list ranked 30/25/20/10, monthly overtime is compared with the 2160-minute cap, and the audit exits as attendance_summary and attendance_export">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="Structure diagram: the punch CSV and policy feed six priority gates (weekend skip → missing punch → daily cap → short break → holiday → overtime → normal); issues join a list ranked 30/25/20/10, monthly overtime is compared with the 2160-minute cap, and the audit exits as attendance_summary and attendance_export">
 </picture>
 
 ## Three-step setup
@@ -103,9 +103,9 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-attendance-check quickstart terminal output](docs/assets/quickstart.png)
+![dsh-attendance-check quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/quickstart.png)
 
-![dsh-attendance-check quickstart terminal output](docs/assets/dsh-attendance-check-demo.gif)
+![dsh-attendance-check quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
 *The animated version of the same run.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-attendance-check-hero-zh-light.webp" width="100%" alt="dsh-attendance-check 配图：左侧是标题与默认规则，右侧把 4 条真实打卡记录画成 0–12 小时工时尺——8 小时标准与 11 小时单日上限两条规则线，逐行给出加班、超限、缺卡、休息不足的判定">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-zh-light.webp" width="100%" alt="dsh-attendance-check 配图：左侧是标题与默认规则，右侧把 4 条真实打卡记录画成 0–12 小时工时尺——8 小时标准与 11 小时单日上限两条规则线，逐行给出加班、超限、缺卡、休息不足的判定">
 </picture>
 
 # dsh-attendance-check
@@ -42,8 +42,8 @@ dsh plugin --profile <profile> add dsh-attendance-check
 - **不适合**：自动排班、审批加班申请或替代考勤系统；法定节假日日历（本包只识别周六/周日）；多段打卡（一天只支持一对上下班时间）；请假、调休、出差、外勤等假别折算；工资、加班费、个税或社保计算；PDF / 扫描件 / Excel 直接输入（请先导出 CSV）；联网同步打卡机或上传员工数据。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="结构图：打卡 CSV 与 policy 进入六道优先级闸门（周末跳过 → 缺卡 → 日超限 → 休息不足 → 节假日 → 加班 → 正常），issue 汇入按 30/25/20/10 排序的违规清单，月加班单独比 2160 分钟上限，最终出口是 attendance_summary 与 attendance_export">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="结构图：打卡 CSV 与 policy 进入六道优先级闸门（周末跳过 → 缺卡 → 日超限 → 休息不足 → 节假日 → 加班 → 正常），issue 汇入按 30/25/20/10 排序的违规清单，月加班单独比 2160 分钟上限，最终出口是 attendance_summary 与 attendance_export">
 </picture>
 
 ## 三步上手
@@ -101,9 +101,9 @@ dsh plugin --profile <profile> add dsh-attendance-check
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-attendance-check quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-attendance-check quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/quickstart.png)
 
-![dsh-attendance-check quickstart 真实运行输出](docs/assets/dsh-attendance-check-demo.gif)
+![dsh-attendance-check quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
 *同一段真实运行的动图版本。*
 

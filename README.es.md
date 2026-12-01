@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="Imagen de dsh-attendance-check: cuatro fichajes reales dibujados como una regla de 0–12 h de trabajo con las líneas de regla de 8 h estándar y 11 h de tope diario, y el veredicto de horas extra, fuera de límite, fichaje faltante y descanso insuficiente">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="Imagen de dsh-attendance-check: cuatro fichajes reales dibujados como una regla de 0–12 h de trabajo con las líneas de regla de 8 h estándar y 11 h de tope diario, y el veredicto de horas extra, fuera de límite, fichaje faltante y descanso insuficiente">
 </picture>
 
 # dsh-attendance-check
@@ -42,8 +42,8 @@ Importa un registro local de fichajes (empleado, fecha, hora de entrada, hora de
 - **No sirve para:** planificación de turnos, aprobación de horas extra ni reemplazar un sistema de control horario; un calendario de festivos oficiales (solo se reconocen sábado y domingo); varios pares de fichajes por día; conversión de permisos, días compensatorios, viajes o trabajo de campo; cálculo de salarios, pago de horas extra, impuestos o seguridad social; PDF, escaneos o Excel como entrada directa (exporta primero a CSV); sincronizar un dispositivo de fichaje o subir datos de empleados.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="Diagrama de estructura: el CSV de fichajes y la política alimentan seis puertas de prioridad (fin de semana → fichaje faltante → tope diario → descanso corto → festivo → horas extra → normal); los avisos entran en una lista ordenada 30/25/20/10, las horas extra mensuales se comparan con el tope de 2160 minutos y la auditoría sale como attendance_summary y attendance_export">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="Diagrama de estructura: el CSV de fichajes y la política alimentan seis puertas de prioridad (fin de semana → fichaje faltante → tope diario → descanso corto → festivo → horas extra → normal); los avisos entran en una lista ordenada 30/25/20/10, las horas extra mensuales se comparan con el tope de 2160 minutos y la auditoría sale como attendance_summary y attendance_export">
 </picture>
 
 ## Instalación en tres pasos
@@ -101,9 +101,9 @@ Reproduce el ejemplo incluido y compáralo con el archivo dorado:
 node samples/quickstart/run.mjs --check
 ```
 
-![Salida real de terminal del quickstart de dsh-attendance-check](docs/assets/quickstart.png)
+![Salida real de terminal del quickstart de dsh-attendance-check](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/quickstart.png)
 
-![Salida real de terminal del quickstart de dsh-attendance-check](docs/assets/dsh-attendance-check-demo.gif)
+![Salida real de terminal del quickstart de dsh-attendance-check](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
 *La versión animada de la misma ejecución.*
 

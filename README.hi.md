@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="dsh-attendance-check चित्र: चार वास्तविक पंच पंक्तियाँ 0–12 घंटे के कार्य-घंटे पैमाने पर, 8 घंटे मानक और 11 घंटे दैनिक सीमा की रेखाओं के साथ, अंत में ओवरटाइम, सीमा पार, छूटी पंच और कम विश्राम का निर्णय">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="dsh-attendance-check चित्र: चार वास्तविक पंच पंक्तियाँ 0–12 घंटे के कार्य-घंटे पैमाने पर, 8 घंटे मानक और 11 घंटे दैनिक सीमा की रेखाओं के साथ, अंत में ओवरटाइम, सीमा पार, छूटी पंच और कम विश्राम का निर्णय">
 </picture>
 
 # dsh-attendance-check
@@ -42,8 +42,8 @@ dsh plugin --profile <profile> add dsh-attendance-check
 - **अनुपयुक्त:** शिफ़्ट शेड्यूलिंग, ओवरटाइम अनुमोदन या टाइम-एंड-अटेंडेंस सिस्टम की जगह; सरकारी अवकाश कैलेंडर (केवल शनिवार/रविवार मान्य); प्रतिदिन कई पंच जोड़े; छुट्टी, कम्प-टाइम, दौरे या फ़ील्ड-वर्क रूपांतरण; वेतन, ओवरटाइम-भुगतान, कर या सामाजिक-सुरक्षा गणना; PDF, स्कैन या Excel सीधे इनपुट (पहले CSV निकालें); पंच डिवाइस सिंक करना या कर्मचारी डेटा अपलोड करना।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attendance-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="संरचना आरेख: पंच CSV और नीति छह प्राथमिकता द्वारों में जाते हैं (सप्ताहांत छोड़ें → छूटी पंच → दैनिक सीमा → कम विश्राम → अवकाश → ओवरटाइम → सामान्य); समस्याएँ 30/25/20/10 क्रम की सूची में आती हैं, मासिक ओवरटाइम 2160 मिनट की सीमा से तुलना होती है, और ऑडिट attendance_summary तथा attendance_export के रूप में निकलता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-flow-v5-light.svg" width="100%" alt="संरचना आरेख: पंच CSV और नीति छह प्राथमिकता द्वारों में जाते हैं (सप्ताहांत छोड़ें → छूटी पंच → दैनिक सीमा → कम विश्राम → अवकाश → ओवरटाइम → सामान्य); समस्याएँ 30/25/20/10 क्रम की सूची में आती हैं, मासिक ओवरटाइम 2160 मिनट की सीमा से तुलना होती है, और ऑडिट attendance_summary तथा attendance_export के रूप में निकलता है">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -101,9 +101,9 @@ dsh plugin --profile <profile> add dsh-attendance-check
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-attendance-check quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/quickstart.png)
+![dsh-attendance-check quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/quickstart.png)
 
-![dsh-attendance-check quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/dsh-attendance-check-demo.gif)
+![dsh-attendance-check quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 
