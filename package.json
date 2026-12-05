@@ -1,6 +1,6 @@
 {
   "name": "dsh-attendance-check",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Attendance and overtime reconciliation from a local punch CSV: daily hours, overtime, over-limit days, missing punches, short breaks, monthly cap flags and a reconciliation CSV; local files only.",
   "type": "module",
   "main": "./lib/plugin/index.js",
@@ -96,8 +96,8 @@
     "@deepseek-ai/dsh-tools": ">=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.5",
-    "@deepseek-ai/dsh-tools": "0.2.1-rc.3",
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
     "@types/node": "^24.0.0",
     "typescript": "7.0.2"
   },
