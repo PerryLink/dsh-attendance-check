@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的纯本地考勤核对工具：读你指定的打卡 CSV，按 8 小时标准工时、3 小时单日加班上限、36 小时月加班上限逐日核对——不联网、不调用模型、不上传。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -283,7 +283,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.3` · 135 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行。
+当前版本 `0.2.4` · 135 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 

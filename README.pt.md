@@ -11,7 +11,7 @@
 
 Uma ferramenta de auditoria de ponto puramente local para o DeepSeek Harness: lê o CSV de ponto que você indicar e audita cada dia contra uma jornada padrão de 8 horas, um teto de 3 horas extras diárias e um teto de 36 horas extras mensais — sem rede, sem chamadas a modelos e sem upload.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
