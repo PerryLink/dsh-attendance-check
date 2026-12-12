@@ -11,7 +11,7 @@
 
 Una herramienta de auditoría de asistencia puramente local para DeepSeek Harness: lee el CSV de fichajes que indiques y audita cada día contra una jornada estándar de 8 horas, un tope de 3 horas extra diarias y un tope de 36 horas extra mensuales — sin red, sin llamadas a modelos y sin carga de datos.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
