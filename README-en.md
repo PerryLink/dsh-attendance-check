@@ -107,6 +107,8 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-attendance-check quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *The animated version of the same run.*
 
 The sample is 6 employees × 5 workdays (2026-06-22 to 2026-06-26), 30 synthetic punch rows: 2 overtime days (Zhang Wei works 1.5h across midnight; Li Na works 3.5h and exceeds the daily cap by 0.5h), 1 missing punch (Wang Qiang has no clock-out) and 1 short break (Liu Yang takes only 30 minutes). `samples/quickstart/expected/result.json` is the real stdout of `node samples/quickstart/run.mjs --json`, not hand-written; the screenshot is the real `--check` terminal output (raw capture in [`docs/assets/quickstart.log`](docs/assets/quickstart.log)).
@@ -312,7 +314,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.6` · 135 tests pass (`node --test test/*.test.mjs`). The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: the hero is drawn with Pillow, the structure diagram is a hand-written SVG; both in light and dark variants) and can be re-run at any time.
+Current version `0.2.7` · 135 tests pass (`node --test test/*.test.mjs`). The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: the hero is drawn with Pillow, the structure diagram is a hand-written SVG; both in light and dark variants) and can be re-run at any time.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 

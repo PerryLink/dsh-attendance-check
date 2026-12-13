@@ -105,9 +105,9 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-attendance-check quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-demo.gif)
 
-*同一段真实运行的动图版本。*
+*同一段命令输出的示意动图版本（Illustrative mockup）。*
 
-样例是 6 名员工 × 2026-06-22 至 2026-06-26 五个工作日、共 30 条合成打卡：其中 2 个加班日（张伟跨零点 1.5 小时、李娜 3.5 小时超出单日上限 0.5 小时）、1 个缺卡（王强缺下班卡）、1 个休息不足（刘洋只休 30 分钟）。金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图是 `--check` 的真实终端输出（原始捕获见 [`docs/assets/quickstart.log`](docs/assets/quickstart.log)）。
+样例是 6 名员工 × 2026-06-22 至 2026-06-26 五个工作日、共 30 条合成打卡：其中 2 个加班日（张伟跨零点 1.5 小时、李娜 3.5 小时超出单日上限 0.5 小时）、1 个缺卡（王强缺下班卡）、1 个休息不足（刘洋只休 30 分钟）。金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图是 `--check` 的终端输出示意渲染（原始捕获见 [`docs/assets/quickstart.log`](docs/assets/quickstart.log)）。
 
 ## 输入
 
@@ -283,7 +283,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.6` · 135 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行。
+当前版本 `0.2.7` · 135 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 
