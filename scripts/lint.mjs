@@ -52,7 +52,7 @@ for (const entry of [
 }
 
 const readmeZh = read('README.md')
-const readme = read('README.en.md')
+const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
 const versionPattern = new RegExp(pkg.version.replace(/\./g, '\\.'))
 for (const [label, text, patterns] of [
