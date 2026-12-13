@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="dsh-attendance-check चित्र: चार वास्तविक पंच पंक्तियाँ 0–12 घंटे के कार्य-घंटे पैमाने पर, 8 घंटे मानक और 11 घंटे दैनिक सीमा की रेखाओं के साथ, अंत में ओवरटाइम, सीमा पार, छूटी पंच और कम विश्राम का निर्णय">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-tool-card-2026-12-13.png" width="100%" alt="dsh-attendance-check वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में attendance_check / attendance_summary / attendance_export कॉल विस्तृत रूप में, इनपुट आर्गुमेंट और असली आउटपुट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): DeepSeek Harness Web UI द्वारा <code>attendance_check / attendance_summary / attendance_export</code> टूल परिणाम का वास्तविक रेंडरिंग — सत्र इस प्लगइन के असली टूल आउटपुट से बने fixture से बनाया गया है और होस्ट द्वारा लोड किया गया, कोई mockup नहीं।</sub>
 
 # dsh-attendance-check
 
@@ -283,7 +284,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-वर्तमान संस्करण `0.2.1` · 135 टेस्ट पास (`node --test test/*.test.mjs`)। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) द्वारा प्रोग्रामेटिक रूप से बनाए जाते हैं (Python: hero Pillow से बनाया जाता है और संरचना आरेख हस्तलिखित SVG है; दोनों हल्की और गहरी variant में) और कभी भी दोबारा चलाया जा सकता है।
+वर्तमान संस्करण `0.2.9` · 135 टेस्ट पास (`node --test test/*.test.mjs`)। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) द्वारा प्रोग्रामेटिक रूप से बनाए जाते हैं (Python: पुराना hero Pillow से बनाया जाता है और संरचना आरेख हस्तलिखित SVG है; दोनों हल्की और गहरी variant में) और कभी भी दोबारा चलाया जा सकता है। hero अब `docs/assets/dsh-attendance-check-tool-card-2026-12-13.png` की वास्तविक टूल-परिणाम कार्ड तस्वीर है, जो DSH dsh-v0.3.0-rc.1 Web UI द्वारा इस प्लगइन के असली आउटपुट के रेंडर के बाद ली गई; प्रोग्रामेटिक रूप से बने पुराने hero बैनर, फ़्लो डायग्राम व डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में रहते हैं।
 
 विषय: `deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 

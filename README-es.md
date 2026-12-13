@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="Imagen de dsh-attendance-check: cuatro fichajes reales dibujados como una regla de 0–12 h de trabajo con las líneas de regla de 8 h estándar y 11 h de tope diario, y el veredicto de horas extra, fuera de límite, fichaje faltante y descanso insuficiente">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-tool-card-2026-12-13.png" width="100%" alt="dsh-attendance-check, tarjeta real de resultado de herramienta: las llamadas attendance_check / attendance_summary / attendance_export expandidas en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web de DeepSeek Harness renderizando el resultado de <code>attendance_check / attendance_summary / attendance_export</code> — la sesión es un fixture construido con la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-attendance-check
 
@@ -285,7 +286,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versión actual `0.2.1` · 135 pruebas superadas (`node --test test/*.test.mjs`). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: el hero se dibuja con Pillow y el diagrama de estructura es un SVG escrito a mano; ambos en variante clara y oscura) y puede reejecutarse en cualquier momento.
+Versión actual `0.2.9` · 135 pruebas superadas (`node --test test/*.test.mjs`). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: el hero anterior se dibuja con Pillow y el diagrama de estructura es un SVG escrito a mano; ambos en variante clara y oscura) y puede reejecutarse en cualquier momento. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-attendance-check-tool-card-2026-12-13.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.1 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 

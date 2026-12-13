@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-hero-en-light.webp" width="100%" alt="dsh-attendance-check hero: four real punch rows drawn as a 0–12h worked-hours ruler with the 8h standard and 11h daily-cap rule lines, ending in the overtime, over-limit, missing-punch and short-break verdicts">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-attendance-check/main/docs/assets/dsh-attendance-check-tool-card-2026-12-13.png" width="100%" alt="dsh-attendance-check real tool-result card: the attendance_check / attendance_summary / attendance_export calls expanded in the DeepSeek Harness Web UI, with its input arguments and the genuine output">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the DeepSeek Harness Web UI rendering the <code>attendance_check / attendance_summary / attendance_export</code> tool result(s) — the session is a fixture built from this plugin's genuine tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-attendance-check
 
@@ -314,7 +315,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.7` · 135 tests pass (`node --test test/*.test.mjs`). The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: the hero is drawn with Pillow, the structure diagram is a hand-written SVG; both in light and dark variants) and can be re-run at any time.
+Current version `0.2.9` · 135 tests pass (`node --test test/*.test.mjs`). The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: the older hero is drawn with Pillow, the structure diagram is a hand-written SVG; both in light and dark variants) and can be re-run at any time. The hero is now a real tool-result-card screenshot, `docs/assets/dsh-attendance-check-tool-card-2026-12-13.png`, captured from the DSH dsh-v0.3.0-rc.1 Web UI rendering the plugin's genuine tool output; the generated old hero banner, flow diagram and demo images stay in `docs/assets/` for external deep links.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 

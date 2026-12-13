@@ -12,5 +12,35 @@
     "log_sha256": "73e08c05885cb7182cf9bc0df5213b3f11dd2784257e10a26d21fc85130efbe8",
     "image_sha256": "505bee2822438dc71a74340de0b2e5fc493a6bcb0701baff930e6cd9b98c0ca1",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-attendance-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-attendance-check real tool-result cards: attendance_check, attendance_summary and attendance_export rendered by the DeepSeek Harness Web UI; the expanded card is the punch audit",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the attendance_check / attendance_summary / attendance_export tool results from a fixture session built with the tools' real output; the expanded card is the audit (6 employees / 30 audited days, 5.00h overtime, 3 violations: 1 missing punch, 1 over-limit day, 1 short break), followed by the monthly roll-up and the 30-row reconciliation CSV. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T11:41:34Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/toolview-attendance-20261213/session.v4.jsonl",
+    "session_id": "toolview-attendance-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-attendance-20261213 attendance_check docs/assets/dsh-attendance-check-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"attendance_check\"]",
+      "card_state_ok": "[data-tool=\"attendance_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"attendance_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"attendance_check\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"attendance_check\"",
+      "three tool cards present: attendance_check, attendance_summary, attendance_export",
+      "attendance_check output contains \"6 employee(s) / 30 day(s), 5.00h overtime; 3 violation(s)\"",
+      "final assistant reply lists the three violations"
+    ],
+    "image_sha256": "13444bbeff45d571dad2ac9f100d0216b95c808d7ef567f512ae337bf2e0b517",
+    "image_bytes": 117136
   }
 ]
