@@ -17,10 +17,10 @@ Una herramienta de auditoría de asistencia puramente local para DeepSeek Harnes
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-attendance-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-attendance-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-attendance-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-attendance-check/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-attendance-check?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-attendance-check/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-attendance-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-attendance-check)
@@ -117,7 +117,7 @@ El ejemplo son 6 empleados × 5 días laborables (del 2026-06-22 al 2026-06-26),
 - CSV UTF-8 con fila de cabecera y separador de comas. Se admiten comillas RFC 4180, saltos de línea incrustados, CRLF y BOM UTF-8.
 - Cabecera: `employee,date,clock_in,clock_out,break_minutes`. También funcionan los alias chinos (`员工 / 姓名 / 日期 / 上班时间 / 下班时间 / 休息分钟`); la comparación no distingue mayúsculas y las columnas extra se ignoran.
 - Fechas: `date` debe ser un `YYYY-MM-DD` real. Una fila por empleado y día; los duplicados son `E_ATT_CSV_ROW`.
-- Horas: `HH:MM` (00:00–23:59). Para cruzar la medianoche usa `次日 01:30`, `次日01:30`, o las horas extendidas `24:00`–`29:59` (la forma `24:00+`); la salida debe ser posterior a la entrada y un turno no puede superar 24 horas. Los formatos incorrectos son `E_ATT_TIME_INVALID`.
+- Horas: `H:MM` o `HH:MM` (00:00–23:59; las horas de un dígito se normalizan a dos). Para cruzar la medianoche usa `次日 01:30`, `次日01:30`, o las horas extendidas `24:00`–`29:59` (la forma `24:00+`); la salida debe ser posterior a la entrada y un turno no puede superar 24 horas. Los formatos incorrectos son `E_ATT_TIME_INVALID`.
 - Fichajes faltantes: `clock_in` o `clock_out` pueden estar vacíos. Un valor vacío se convierte en una **incidencia** `E_ATT_MISSING_PUNCH`, no en una interrupción.
 - Minutos de descanso: entero 0–1440; vacío significa 0; debe ser menor que la duración del turno. Los valores incorrectos son `E_ATT_BREAK_INVALID`.
 - Tamaño: hasta 20 MB por archivo; por encima, divide por empleado o por mes.
@@ -223,7 +223,7 @@ El formato del mensaje es `<una frase>（E_ATT_XXX）｜下一步：<una acción
 |---|---|---|
 | `E_ATT_CSV_ROW` | Número de columnas incorrecto, cabecera ausente/duplicada, empleado vacío, empleado-día duplicado, archivo > 20 MB | Corrige la fila indicada; una fila por empleado y día |
 | `E_ATT_DATE_INVALID` | `date` o `month` no es una fecha/mes real | Usa `2026-06-22` / `2026-06` |
-| `E_ATT_TIME_INVALID` | No es `HH:MM`, forma de cruce de medianoche incorrecta, salida no posterior a la entrada, turno > 24 h | Usa `09:00`; cruza la medianoche con `次日 01:30` o `25:30` |
+| `E_ATT_TIME_INVALID` | No es `H:MM`/`HH:MM`, forma de cruce incorrecta, salida no posterior a la entrada, turno > 24 h | Usa `9:00` o `09:00`; cruza la medianoche con `次日 01:30` o `25:30` |
 | `E_ATT_BREAK_INVALID` | El descanso no es un entero 0–1440 o consume todo el turno | Minutos enteros menores que la duración del turno |
 | `E_ATT_POLICY_INVALID` | Horas estándar, topes o descanso mínimo fuera de rango | Estándar 1–24 h, diario 0–24 h, mensual 0–744 h, descanso 0–720 minutos enteros |
 | `E_ATT_PATH_INVALID` | Entrada ausente/directorio/ilegible o nombre de exportación inseguro | Pasa un CSV existente; exporta solo con `[A-Za-z0-9._-]` |
@@ -242,7 +242,7 @@ Consulta [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 - **Sin nómina:** sin pago de horas extra, multiplicadores, impuestos ni seguridad social; el paquete solo informa horas y resultados de conciliación.
 - **Tope mensual limitado a los datos:** si el archivo cubre parte de un mes, el tope de 36 horas se aplica solo a los datos auditados.
 - Solo CSV: sin PDF, escaneos ni Excel, y sin OCR.
-- El CSV exportado usa solo comillas RFC 4180; los prefijos de fórmula de Excel no se sanea.
+- El CSV exportado aplica comillas RFC 4180 y neutraliza prefijos de fórmula de Excel con un `'` inicial (los números simples permanecen numéricos).
 - Solo local: sin red, sin llamadas a modelos, sin subida.
 - Solo muestras públicas/sintéticas; alpha/parcial, not counted, sin declaración de producción ni cumplimiento.
 
@@ -265,7 +265,7 @@ Los accesorios públicos/sintéticos viven en `samples/quickstart/`; `ACCEPTANCE
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas; solo archivos locales |
 | Datos | Sin red, sin llamadas a modelos, sin subida |

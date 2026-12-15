@@ -17,10 +17,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-attendance-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-attendance-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-attendance-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-attendance-check/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-attendance-check?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-attendance-check/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-attendance-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-attendance-check)
@@ -115,7 +115,7 @@ node samples/quickstart/run.mjs --check
 - 格式：UTF-8 CSV，首行表头，逗号分隔；支持 RFC 4180 引号、嵌入换行、CRLF 与 BOM。
 - 表头：`employee,date,clock_in,clock_out,break_minutes`。也接受中文别名 `员工 / 姓名 / 日期 / 上班时间 / 下班时间 / 休息分钟`；大小写不敏感，多出的列会被忽略。
 - 日期：`date` 必须是真实存在的 `YYYY-MM-DD`；同一个员工同一天只能有一条记录，重复会报 `E_ATT_CSV_ROW`。
-- 时间：`HH:MM`（00:00–23:59）。跨零点写 `次日 01:30`、`次日01:30`，或写成 `24:00`–`29:59`（即 `24:00+`）；下班必须晚于上班，单次当班不超过 24 小时。非法格式报 `E_ATT_TIME_INVALID`。
+- 时间：`H:MM` 或 `HH:MM`（00:00–23:59；单数字小时会规范化为两位）。跨零点写 `次日 01:30`、`次日01:30`，或写成 `24:00`–`29:59`（即 `24:00+`）；下班必须晚于上班，单次当班不超过 24 小时。非法格式报 `E_ATT_TIME_INVALID`。
 - 缺卡：`clock_in` 或 `clock_out` 可以为空，空值会变成一条 `E_ATT_MISSING_PUNCH` **问题（issue）**，不会中断整份核对。
 - 休息分钟：整数 0–1440；留空视为 0；必须小于上下班之间的时长。非法值报 `E_ATT_BREAK_INVALID`。
 - 大小：单个文件 ≤ 20 MB；超过请按员工或月份拆文件。
@@ -221,7 +221,7 @@ node samples/quickstart/run.mjs --check
 |---|---|---|
 | `E_ATT_CSV_ROW` | 列数、表头缺失/重复、员工为空、同一员工同一天重复、文件 > 20 MB | 对照表头修这一行；同一员工同一天只留一条 |
 | `E_ATT_DATE_INVALID` | `date` 或 `month` 不是真实日期/月份 | 改成 `2026-06-22` / `2026-06` |
-| `E_ATT_TIME_INVALID` | 时间不是 `HH:MM`、跨零点写法不对、下班不晚于上班、当班超过 24 小时 | 用 `09:00`；跨零点用 `次日 01:30` 或 `25:30` |
+| `E_ATT_TIME_INVALID` | 时间不是 `H:MM`/`HH:MM`、跨零点写法不对、下班不晚于上班、当班超过 24 小时 | 用 `9:00` 或 `09:00`；跨零点用 `次日 01:30` 或 `25:30` |
 | `E_ATT_BREAK_INVALID` | 休息分钟不是 0–1440 的整数，或休息吃掉了整个当班时长 | 填整数分钟，且小于上下班之间的时长 |
 | `E_ATT_POLICY_INVALID` | 标准工时、单日/月上限、最少休息超出范围 | 标准 1–24h、单日 0–24h、月 0–744h、休息 0–720 整数分钟 |
 | `E_ATT_PATH_INVALID` | 输入路径不存在/是目录/读不了，或导出文件名不安全 | 传存在的 CSV；导出名只用 `[A-Za-z0-9._-]` |
@@ -240,7 +240,7 @@ node samples/quickstart/run.mjs --check
 - **不结算工资**：不计算加班费、倍率、个税或社保，只输出工时与核对结果。
 - **月上限按已覆盖数据**：文件只覆盖部分日期时，36 小时上限只对已核对数据判定。
 - CSV 输入输出；不读 PDF / 扫描件 / Excel，不做 OCR。
-- 导出的 CSV 只用 RFC 4180 引号；不会清洗 Excel 公式前缀。
+- 导出 CSV 对逗号、引号、换行做 RFC 4180 转义，并对以 `=`、`+`、`-`、`@`、制表/回车/换行开头的公式形态文本加 `'` 前缀（普通数字保持不变）。
 - 只在本机运行：无网络、无模型调用、无上传。
 - 公开合成样例；alpha/partial，not counted，不作生产可用或合规声明。
 
@@ -263,7 +263,7 @@ node samples/quickstart/run.mjs --check
 
 | 面 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | 平台 | 全平台；只用本地文件 |
 | 数据 | 无网络、无模型调用、无上传 |

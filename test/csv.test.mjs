@@ -76,3 +76,9 @@ test('round-trips a field with comma, quote and newline', () => {
   const parsed = parseCsv(toCsv([['employee'], [value]]))
   assert.equal(parsed.rows[1][0], value)
 })
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
+})

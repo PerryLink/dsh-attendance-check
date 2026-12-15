@@ -29,8 +29,8 @@ const ATTENDANCE_HUMAN: Record<AttendanceErrorCode, HumanMessage> = {
     next: '统一成 2026-06-22 这种日期（月份用 2026-06），并确认真实存在',
   },
   E_ATT_TIME_INVALID: {
-    text: '上下班时间不是 HH:MM，跨零点没有写成「次日 HH:MM」或「24:00+」',
-    next: '把时间写成 09:00、18:00；跨零点写「次日 01:30」或 25:30，且下班必须晚于上班',
+    text: '上下班时间不是 H:MM/HH:MM，跨零点没有写成「次日 H:MM/HH:MM」或「24:00+」',
+    next: '把时间写成 9:00 或 09:00、18:00；跨零点写「次日 01:30」或 25:30，且下班必须晚于上班',
   },
   E_ATT_BREAK_INVALID: {
     text: '休息分钟不是 0 到 1440 的整数，或休息时长把当班时长扣成了 0 以下',

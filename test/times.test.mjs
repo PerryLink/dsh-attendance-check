@@ -36,7 +36,7 @@ test('trims surrounding whitespace before parsing', () => {
 })
 
 test('rejects malformed clock text with E_ATT_TIME_INVALID', () => {
-  for (const value of ['9:00', '09:60', '24:60', '30:00', '次日 24:00', '次日 30:00', '次日 23:59', 'abc', '', '  ', '09：00', '-1:00', '09:0', '09:000']) {
+  for (const value of ['09:60', '24:60', '30:00', '次日 24:00', '次日 30:00', '次日 23:59', 'abc', '', '  ', '09：00', '-1:00', '09:0', '09:000']) {
     assert.throws(() => parseClockTime(value), timeError, value)
   }
 })
@@ -85,7 +85,7 @@ test('formats hours with two decimals', () => {
 
 test('error text names the label and keeps the next-action wording', () => {
   assert.throws(
-    () => parseClockTime('9:00', '第 3 行上班时间'),
+    () => parseClockTime('09:0', '第 3 行上班时间'),
     (error) => {
       assert.equal(error.code, 'E_ATT_TIME_INVALID')
       assert.match(error.message, /第 3 行上班时间/)
@@ -93,4 +93,9 @@ test('error text names the label and keeps the next-action wording', () => {
       return true
     },
   )
+})
+
+test('single-digit hours normalise to HH:MM', () => {
+  assert.equal(parseClockTime('9:05').minutes, 545)
+  assert.equal(parseClockTime('次日 1:30').minutes, 1440 + 90)
 })

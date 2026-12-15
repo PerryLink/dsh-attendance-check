@@ -17,10 +17,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-attendance-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-attendance-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-attendance-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-attendance-check/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-attendance-check?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-attendance-check/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-attendance-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-attendance-check)
@@ -124,7 +124,7 @@ The sample is 6 employees × 5 workdays (2026-06-22 to 2026-06-26), 30 synthetic
 姓名,日期,上班时间,下班时间,休息分钟
 ```
 - Dates: `date` must be a real `YYYY-MM-DD`. One row per employee per day; duplicates are `E_ATT_CSV_ROW`.
-- Times: `HH:MM` (00:00–23:59). Cross midnight with the next-day marker or extended hours `24:00`–`29:59` (the `24:00+` form); clock-out must be later than clock-in and a single shift cannot exceed 24 hours. Bad formats are `E_ATT_TIME_INVALID`. The three forms below are equivalent:
+- Times: `H:MM` or `HH:MM` (00:00–23:59; single-digit hours normalise to two digits). Cross midnight with the next-day marker or extended hours `24:00`–`29:59` (the `24:00+` form); clock-out must be later than clock-in and a single shift cannot exceed 24 hours. Bad formats are `E_ATT_TIME_INVALID`. The three forms below are equivalent:
 
 ```text
 次日 01:30
@@ -252,7 +252,7 @@ The message format is shown below. The first seven codes are thrown; the last th
 |---|---|---|
 | `E_ATT_CSV_ROW` | Wrong column count, missing/duplicate header, empty employee, duplicate employee-day, file > 20 MB | Fix the named row; keep one row per employee per day |
 | `E_ATT_DATE_INVALID` | `date` or `month` is not a real date/month | Use `2026-06-22` / `2026-06` |
-| `E_ATT_TIME_INVALID` | Not `HH:MM`, bad cross-midnight form, clock-out not later than clock-in, shift > 24h | Use `09:00`; cross midnight with the next-day form or `25:30` |
+| `E_ATT_TIME_INVALID` | Not `H:MM`/`HH:MM`, bad cross-midnight form, clock-out not later than clock-in, shift > 24h | Use `9:00` or `09:00`; cross midnight with the next-day form or `25:30` |
 | `E_ATT_BREAK_INVALID` | Break is not an integer 0–1440, or consumes the whole shift | Integer minutes smaller than the shift span |
 | `E_ATT_POLICY_INVALID` | Standard hours, caps or minimum break out of range | Standard 1–24h, daily 0–24h, monthly 0–744h, break 0–720 integer minutes |
 | `E_ATT_PATH_INVALID` | Missing/directory/unreadable input or an unsafe export filename | Pass an existing CSV; export with `[A-Za-z0-9._-]` only |
@@ -271,7 +271,7 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 - **No payroll:** no overtime pay, multipliers, tax or social insurance; the package reports hours and reconciliation results only.
 - **Monthly cap is data-scoped:** if the file covers part of a month, the 36-hour cap is applied only to the audited data.
 - CSV only: no PDF, scans or Excel, and no OCR.
-- Exported CSV uses RFC 4180 quoting only; Excel formula prefixes are not sanitised.
+- Exported CSV uses RFC 4180 quoting and neutralises Excel formula prefixes with a leading `'` (plain numbers stay numeric).
 - Local only: no network, no model call, no upload.
 - Public/synthetic samples only; alpha/partial, not counted, no production-readiness or compliance claim.
 
@@ -294,7 +294,7 @@ Public/synthetic fixtures live in `samples/quickstart/`; `ACCEPTANCE.csv` record
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Platforms | All; local files only |
 | Data | No network, no model call, no upload |

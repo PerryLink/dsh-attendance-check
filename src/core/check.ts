@@ -374,8 +374,12 @@ export function buildAttendanceCheck(
   )
   const violations = pending.map((entry) => entry.violation)
 
-  const fromMs = Math.min(...auditedDates)
-  const toMs = Math.max(...auditedDates)
+  let fromMs = auditedDates[0]!
+  let toMs = auditedDates[0]!
+  for (const dateMs of auditedDates) {
+    if (dateMs < fromMs) fromMs = dateMs
+    if (dateMs > toMs) toMs = dateMs
+  }
   const months = [...new Set(employees.flatMap((employee) => employee.days.map((day) => day.date.slice(0, 7))))].sort()
 
   const totals: AttendanceTotals = {

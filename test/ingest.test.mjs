@@ -108,7 +108,7 @@ test('rejects a bad date and a bad time', () => {
     (error) => error.code === 'E_ATT_DATE_INVALID',
   )
   assert.throws(
-    () => ingestAttendanceCsv(punchCsv(['张伟,2026-06-22,9:00,18:00,60'])),
+    () => ingestAttendanceCsv(punchCsv(['张伟,2026-06-22,9:0,18:00,60'])),
     (error) => {
       assert.equal(error.code, 'E_ATT_TIME_INVALID')
       assert.match(error.message, /第 2 行上班时间/)

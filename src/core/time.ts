@@ -7,8 +7,8 @@ export const MAX_EXTENDED_MINUTES = 29 * 60 + 59
 /** A single shift longer than this is treated as a data-entry mistake. */
 export const MAX_SHIFT_MINUTES = MINUTES_PER_DAY
 
-const CLOCK = /^(\d{2}):(\d{2})$/
-const NEXT_DAY = /^次日\s*(\d{2}):(\d{2})$/
+const CLOCK = /^(\d{1,2}):(\d{2})$/
+const NEXT_DAY = /^次日\s*(\d{1,2}):(\d{2})$/
 
 export interface ParsedClock {
   /** Minutes from midnight of the punch date; next-day times are 1440+. */
@@ -36,7 +36,7 @@ export function parseClockTime(value: string, label = '时间'): ParsedClock {
   const nextDayMatch = NEXT_DAY.exec(text)
   const plainMatch = nextDayMatch ? null : CLOCK.exec(text)
   const match = nextDayMatch ?? plainMatch
-  if (!match) invalid(value, label, '不是 HH:MM、次日 HH:MM 或 24:00+')
+  if (!match) invalid(value, label, '不是 H:MM/HH:MM、次日 H:MM/HH:MM 或 24:00+')
   const hour = Number(match[1])
   const minute = Number(match[2])
   if (minute > 59) invalid(value, label, '分钟必须在 00–59')
