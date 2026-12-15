@@ -93,7 +93,9 @@ async function main() {
     )
 
     const badTimeFile = path.join(tempDir, 'bad-time.csv')
-    writeFileSync(badTimeFile, `${HEADER}\n张伟,2026-06-22,9:00,18:00,60\n`)
+    // A single-digit hour (9:00) is accepted and normalised by parseClockTime; use an
+    // out-of-range minute (9:60) as the invalid-time fixture so this row tests rejection.
+    writeFileSync(badTimeFile, `${HEADER}\n张伟,2026-06-22,9:60,18:00,60\n`)
     const badDateFile = path.join(tempDir, 'bad-date.csv')
     writeFileSync(badDateFile, `${HEADER}\n张伟,2026-02-30,09:00,18:00,60\n`)
     const badHeaderFile = path.join(tempDir, 'bad-header.csv')
