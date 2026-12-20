@@ -284,7 +284,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.11` · 137 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：旧 hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-attendance-check-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
+当前版本 `0.2.12` · 137 项测试通过（`node --test test/*.test.mjs`）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：旧 hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-attendance-check-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `attendance`, `overtime`, `timesheet`, `punch-clock`, `payroll`, `hr`, `csv`, `perrylink`
 
