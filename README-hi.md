@@ -34,6 +34,8 @@ dsh plugin --profile <profile> add dsh-attendance-check
 
 ```sh
 dsh --profile <profile> --dump-config | grep dsh-attendance-check
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-attendance-check
 node samples/quickstart/run.mjs --check
 ```
 
