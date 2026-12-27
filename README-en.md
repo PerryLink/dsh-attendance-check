@@ -9,7 +9,7 @@
 ![dsh-attendance-check tool result card in DeepSeek Harness Web UI](docs/assets/dsh-attendance-check-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -89,7 +89,7 @@ No profile-level Cordis config keys are required; all policy rules are passed pe
 ## Compatibility
 
 - **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25` (zero runtime dependencies)
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (zero runtime dependencies)
 - **Peer Dependencies**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`
 
 ## Extensions & Advanced Usage
