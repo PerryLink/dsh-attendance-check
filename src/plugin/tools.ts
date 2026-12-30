@@ -245,7 +245,7 @@ export function createTools(deps: ToolDeps) {
   const check = defineTool({
     name: 'attendance_check',
     description:
-      'Audit a local punch CSV (employee, date, clock_in, clock_out, break_minutes) against rules: 8h standard workday, 3h daily overtime cap, 36h monthly overtime cap, minimum break minutes and optional weekend/holiday work. Times are HH:MM; cross-midnight uses "次日 HH:MM" or 24:00+. Returns per-employee daily hours, overtime, over-limit days, missing punches and short breaks, plus a severity-sorted violation list. Missing punches are issues, not errors. Read-only.',
+      'Read-only. Audit a local punch CSV (employee, date, clock_in, clock_out, break_minutes) against 8h workday, 3h/36h overtime caps, and minimum break rules.',
     parameters: policyParameters,
     output: {
       schema: checkSchema,
@@ -256,6 +256,7 @@ export function createTools(deps: ToolDeps) {
           )}h overtime; ${value.totals.violations} violation(s) (${value.totals.missing_punches} missing punch, ${value.totals.over_limit_days} over-limit day, ${value.totals.over_limit_months} over-limit month, ${value.totals.rest_short_days} short break)`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return loadReport(args)
     },
@@ -264,7 +265,7 @@ export function createTools(deps: ToolDeps) {
   const summary = defineTool({
     name: 'attendance_summary',
     description:
-      'Roll the punch audit up per employee per month: expected weekdays, attended days, overtime total, monthly over-limit flag and anomaly count. Uses the same rules as attendance_check; month=YYYY-MM filters one month. Read-only.',
+      'Roll the punch audit up per employee per month: expected weekdays, attended days, overtime total, monthly over-limit flag and anomaly count. Uses the same rules as attendance_check…',
     parameters: {
       ...policyParameters,
       month: { type: 'string' as const },
@@ -278,6 +279,7 @@ export function createTools(deps: ToolDeps) {
           )}h overtime, ${value.totals.anomaly_count} anomaly(ies), ${value.totals.over_limit_employees} monthly over-limit employee(s)`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const report = await loadReport(args)
       return buildAttendanceSummary(report, { month: args.month })
@@ -287,7 +289,7 @@ export function createTools(deps: ToolDeps) {
   const exportTool = defineTool({
     name: 'attendance_export',
     description:
-      'Write the day-level reconciliation table as CSV under $DSH_HOME/dsh-attendance-check/exports with columns 员工/日期/上班/下班/休息分钟/日工时/加班小时/状态/问题, one row per audited employee-day in employee and date order. The filename must be one safe component. Returns path, sha256, bytes and counts. Local write only.',
+      'Write the day-level reconciliation CSV under $DSH_HOME/dsh-attendance-check/exports (员工/日期/上班/下班/休息分钟/日工时/加班小时/状态/问题), one row per audited employee-day in employee/date order. Local write only.',
     parameters: {
       ...policyParameters,
       filename: { type: 'string' as const },
